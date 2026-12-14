@@ -1,0 +1,12 @@
+设备名,ip地址,结果,备份文件路径,失败原因
+sw1,172.25.0.211,成功,backup/sw1_20261214_214245_config.txt,
+sw2,172.25.0.212,失败,,"TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: hp_comware 172.25.0.212:22
+
+"
