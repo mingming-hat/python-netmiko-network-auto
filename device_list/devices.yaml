@@ -1,0 +1,12 @@
+devices:
+  - name: "sw1"
+    ip: "172.25.0.211"
+    username: "admin"
+    password: "admin123"
+    device_type: "hp_comware"
+
+  - name: "sw2"
+    ip: "172.25.0.212"
+    username: "admin"
+    password: "admin123"
+    device_type: "hp_comware"
