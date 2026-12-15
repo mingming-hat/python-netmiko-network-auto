@@ -19,16 +19,16 @@ class BackupService():
                 "ip": device_data.ip,
                 "status": "成功",
                 "file": backup_file_path,
-                "error": ""
+                "error": "无错误，正常备份"
 
             }
         except Exception as e:
             print(f"{device_data.name}备份失败，请检查:,{e}")
-        return {
-            "name": device_data.name,
-            "ip": device_data.ip,
-            "status": "失败",
-            "file": "",
-            "error": str(e)
+            return {
+                "name": device_data.name,
+                "ip": device_data.ip,
+                "status": "失败",
+                "file": "",
+                "error": str(e)
 
         }
