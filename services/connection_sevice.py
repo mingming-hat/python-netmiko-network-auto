@@ -1,17 +1,17 @@
 import yaml
 from netmiko import ConnectHandler
-
+#
 class ConnectionService:
-    def connect(self, device_data):
+    def connect1(self, device_data1):
         connection = ConnectHandler(
-        device_type=device_data.device_type,
-        host = device_data.ip,
-        username = device_data.username,
-        password = device_data.password,
+        device_type=device_data1.device_type,
+        host = device_data1.ip,
+        username = device_data1.username,
+        password = device_data1.password,
         )
         try:
             running_config = connection.send_command("display current-configuration")
-            print(f"设备{device_data.name}连接成功")
+            print(f"设备{device_data1.name}连接成功")
             return running_config
 
 

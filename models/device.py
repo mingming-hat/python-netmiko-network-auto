@@ -1,7 +1,6 @@
 import ipaddress
 from os import name
 import yaml
-
 class Device_model():
     def __init__(self,name,ip,username,password,device_type):
         self.name = name
