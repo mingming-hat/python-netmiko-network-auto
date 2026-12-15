@@ -1,4 +1,4 @@
-devices:
+devices1:
   - name: "sw1"
     ip: "172.25.0.211"
     username: "admin"
