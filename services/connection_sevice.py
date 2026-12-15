@@ -12,12 +12,12 @@ class ConnectionService:
         try:
             running_config = connection.send_command("display current-configuration")
             print(f"设备{device_data1.name}连接成功")
-            print(f"设备{device_data1.name}的运行配置如下：\n{running_config}")
+            # print(f"设备{device_data1.name}的运行配置如下：\n{running_config}")
             return running_config
 
 
         except Exception as e:
-                print(f"无法获取设备{device_data.name}连接失败", {e})
+                print(f"无法获取设备{device_data1.name}连接失败", {e})
         finally:
             connection.disconnect()
 
