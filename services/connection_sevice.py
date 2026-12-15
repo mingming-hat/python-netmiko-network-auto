@@ -1,7 +1,7 @@
 import yaml
 from netmiko import ConnectHandler
 #
-class ConnectionService:
+class ConnectionService():
     def connect1(self, device_data1):
         connection = ConnectHandler(
         device_type=device_data1.device_type,

@@ -4,9 +4,14 @@ import yaml
 from services import backup_sevice
 from services.connection_sevice import ConnectionService
 from services.backup_sevice import BackupService
+from services.report_service import Report
 #创建对象，类在connction
+#加工数据类
 conn = ConnectionService()
+#文件备份调用类
 file = BackupService()
+#存取备份报告类
+report_receive = Report()
 
 if __name__ == "__main__":
     with open("device_list/devices.yaml","r",encoding="utf_8") as f:
@@ -17,5 +22,9 @@ if __name__ == "__main__":
             #连接conn.connect1(device_data1)
             backup_sevice_info = conn.connect1(device_data)
             file.backup_device(device_data,backup_sevice_info)
+            #接收backup_service的返回值
+            backup_result = file.backup_device(device_data,backup_sevice_info)
+            #调用对象并传参过去
+            report_receive.report_a(device_data,backup_result)
 
             print(device_data.name,device_data.ip,device_data.device_type)
