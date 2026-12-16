@@ -7,6 +7,16 @@ import os
 class BackupService():
     def backup_device(self, device_data,backup_service_info):
         try:
+            #加入设备掉线，跳过空备份的逻辑
+            if backup_service_info is None:
+                return {
+                    "name": device_data.name,
+                    "ip":device_data.ip,
+                    "status":"失败",
+                    "file": "",
+                    "error":"设备未连接，未获取到配置，未备份"
+
+                }
             now = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
             backup_file_path = f"{now}--{device_data.name}--config.txt"
             if not os.path.exists("backup"):
@@ -19,7 +29,7 @@ class BackupService():
                 "ip": device_data.ip,
                 "status": "成功",
                 "file": backup_file_path,
-                "error": "无错误，正常备份"
+                "error": ""
 
             }
         except Exception as e:

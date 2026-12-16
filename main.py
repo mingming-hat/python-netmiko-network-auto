@@ -1,10 +1,7 @@
-from Tools.scripts.mkreal import mkrealfile
+
 import csv
 from models.device import Device_model
-import yaml
-import os
 
-from services import backup_sevice
 from services.connection_sevice import ConnectionService
 from services.backup_sevice import BackupService
 from services.report_service import Report
