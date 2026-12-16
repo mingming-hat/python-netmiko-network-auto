@@ -29,6 +29,6 @@ class BackupService():
                 "ip": device_data.ip,
                 "status": "失败",
                 "file": "",
-                "error": str(e)
+                "error": f"{e}"
 
         }
